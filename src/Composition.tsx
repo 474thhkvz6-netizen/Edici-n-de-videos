@@ -32,10 +32,16 @@ export const MyComponent: React.FC = () => {
           words={hookWords}
           segmentStartSeconds={0}
           lowerThird={{ title: "Cirugía robótica", subtitle: "¿Quién opera de verdad?", icon: "🤖" }}
+          showWallText
           icons={[
             { atSeconds: 8.88, emoji: "❌", x: 74, y: 26 },
-            { atSeconds: 10.48, emoji: "🤖", x: 78, y: 24 },
+            // "no es este robot" — sticker rides on the hand he raises
+            { atSeconds: 10.1, emoji: "🤖", x: 49, y: 70, size: 92, rotateDeg: -10, holdSeconds: 0.85 },
             { atSeconds: 20.94, emoji: "🚫", x: 72, y: 26 },
+          ]}
+          daVinciEvents={[
+            // "es este robot" — reveal the real surgical robot
+            { atSeconds: 11.35, holdSeconds: 1.45, x: 84, y: 20 },
           ]}
         />
       </Sequence>

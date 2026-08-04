@@ -8,9 +8,19 @@ type Props = {
   holdSeconds?: number;
   x?: number;
   y?: number;
+  size?: number;
+  rotateDeg?: number;
 };
 
-export const IconPop: React.FC<Props> = ({ atSeconds, emoji, holdSeconds = 0.7, x = 50, y = 34 }) => {
+export const IconPop: React.FC<Props> = ({
+  atSeconds,
+  emoji,
+  holdSeconds = 0.7,
+  x = 50,
+  y = 34,
+  size = 110,
+  rotateDeg = 0,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const startFrame = Math.round(atSeconds * FPS);
@@ -34,9 +44,9 @@ export const IconPop: React.FC<Props> = ({ atSeconds, emoji, holdSeconds = 0.7, 
           position: "absolute",
           left: `${x}%`,
           top: `${y}%`,
-          transform: `translate(-50%, -50%) scale(${pop})`,
+          transform: `translate(-50%, -50%) rotate(${rotateDeg}deg) scale(${pop})`,
           opacity: fadeOut,
-          fontSize: 110,
+          fontSize: size,
           filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.5))",
         }}
       >

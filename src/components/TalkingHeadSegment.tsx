@@ -4,6 +4,8 @@ import { Word } from "../data/transcript";
 import { Captions } from "./Captions";
 import { LowerThird } from "./LowerThird";
 import { IconPop } from "./IconPop";
+import { WallText } from "./WallText";
+import { DaVinciRobot } from "./DaVinciRobot";
 
 type IconEvent = {
   atSeconds: number;
@@ -11,6 +13,15 @@ type IconEvent = {
   x?: number;
   y?: number;
   holdSeconds?: number;
+  size?: number;
+  rotateDeg?: number;
+};
+
+type DaVinciEvent = {
+  atSeconds: number;
+  holdSeconds?: number;
+  x?: number;
+  y?: number;
 };
 
 type Props = {
@@ -19,6 +30,8 @@ type Props = {
   segmentStartSeconds: number;
   lowerThird: { title: string; subtitle: string; icon: string };
   icons?: IconEvent[];
+  showWallText?: boolean;
+  daVinciEvents?: DaVinciEvent[];
 };
 
 export const TalkingHeadSegment: React.FC<Props> = ({
@@ -27,6 +40,8 @@ export const TalkingHeadSegment: React.FC<Props> = ({
   segmentStartSeconds,
   lowerThird,
   icons = [],
+  showWallText = false,
+  daVinciEvents = [],
 }) => {
   return (
     <AbsoluteFill style={{ background: "#000000" }}>
@@ -36,10 +51,14 @@ export const TalkingHeadSegment: React.FC<Props> = ({
         muted
         style={{ width: "100%", height: "100%", objectFit: "cover" }}
       />
+      {showWallText && <WallText />}
       <Captions words={words} segmentStartSeconds={segmentStartSeconds} />
       <LowerThird {...lowerThird} />
       {icons.map((icon, i) => (
         <IconPop key={i} {...icon} />
+      ))}
+      {daVinciEvents.map((event, i) => (
+        <DaVinciRobot key={i} {...event} />
       ))}
     </AbsoluteFill>
   );
