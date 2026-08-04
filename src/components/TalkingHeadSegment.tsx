@@ -4,8 +4,7 @@ import { Word } from "../data/transcript";
 import { Captions } from "./Captions";
 import { LowerThird } from "./LowerThird";
 import { IconPop } from "./IconPop";
-import { WallText } from "./WallText";
-import { DaVinciRobot } from "./DaVinciRobot";
+import { PathPoint, TrackedSticker } from "./TrackedSticker";
 
 type IconEvent = {
   atSeconds: number;
@@ -17,11 +16,11 @@ type IconEvent = {
   rotateDeg?: number;
 };
 
-type DaVinciEvent = {
-  atSeconds: number;
-  holdSeconds?: number;
-  x?: number;
-  y?: number;
+type TrackedStickerEvent = {
+  path: PathPoint[];
+  emoji?: string;
+  imageSrc?: string;
+  size?: number;
 };
 
 type Props = {
@@ -30,8 +29,7 @@ type Props = {
   segmentStartSeconds: number;
   lowerThird: { title: string; subtitle: string; icon: string };
   icons?: IconEvent[];
-  showWallText?: boolean;
-  daVinciEvents?: DaVinciEvent[];
+  trackedStickers?: TrackedStickerEvent[];
 };
 
 export const TalkingHeadSegment: React.FC<Props> = ({
@@ -40,8 +38,7 @@ export const TalkingHeadSegment: React.FC<Props> = ({
   segmentStartSeconds,
   lowerThird,
   icons = [],
-  showWallText = false,
-  daVinciEvents = [],
+  trackedStickers = [],
 }) => {
   return (
     <AbsoluteFill style={{ background: "#000000" }}>
@@ -51,14 +48,13 @@ export const TalkingHeadSegment: React.FC<Props> = ({
         muted
         style={{ width: "100%", height: "100%", objectFit: "cover" }}
       />
-      {showWallText && <WallText />}
       <Captions words={words} segmentStartSeconds={segmentStartSeconds} />
       <LowerThird {...lowerThird} />
       {icons.map((icon, i) => (
         <IconPop key={i} {...icon} />
       ))}
-      {daVinciEvents.map((event, i) => (
-        <DaVinciRobot key={i} {...event} />
+      {trackedStickers.map((sticker, i) => (
+        <TrackedSticker key={i} segmentStartSeconds={segmentStartSeconds} {...sticker} />
       ))}
     </AbsoluteFill>
   );

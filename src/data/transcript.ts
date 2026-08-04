@@ -141,3 +141,27 @@ export const SEGMENTS: Segment[] = [
     label: "cta",
   },
 ];
+
+// Hand-traced position (percent of frame width/height) sampled every ~0.2s
+// straight off the source footage, so the stickers ride along with the
+// actual raised hand instead of sitting at a fixed spot.
+//
+// "no es este robot," (first mention) — left hand rises then opens/drops.
+export const HAND_PATH_FIRST_ROBOT = [
+  { t: 9.9, x: 52, y: 68 },
+  { t: 10.1, x: 54, y: 64 },
+  { t: 10.3, x: 52, y: 66 },
+  { t: 10.5, x: 44, y: 70 },
+  { t: 10.7, x: 43, y: 70 },
+  { t: 10.9, x: 40, y: 73 },
+];
+
+// "es este robot." (second mention) — left hand stays open before both
+// hands come together, so the path stops just before they clasp.
+export const HAND_PATH_SECOND_ROBOT = [
+  { t: 11.3, x: 39, y: 70 },
+  { t: 11.5, x: 39, y: 70 },
+  { t: 11.7, x: 40, y: 70 },
+  { t: 11.9, x: 40, y: 70 },
+  { t: 12.1, x: 40, y: 69 },
+];
