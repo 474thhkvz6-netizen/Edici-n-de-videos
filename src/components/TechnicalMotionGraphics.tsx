@@ -1,5 +1,14 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  OffthreadVideo,
+  Sequence,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 
 // Local-frame triggers derived from the word timings of the technical
 // segment ("El robot es una extensión del cirujano, ... consola ...
@@ -18,6 +27,63 @@ const SIGNAL_B_START = 269;
 const SIGNAL_B_END = 320;
 const NODE_C_IN = 300;
 const BADGE_IN = 353;
+
+// Real b-roll cut into the animation as its background: the first clip is
+// the surgeon at the console (raw footage 1s-6.6s), the second is the
+// robotic arms operating on the patient (raw footage 16s onward). The cut
+// lands right as the diagram's connector finishes animating toward the
+// "Brazo robótico" node, so the real arms appear just as that node reveals.
+const BROLL_CUT = 155;
+const BROLL_CROSSFADE = 12;
+const BROLL_CLIP_A_TRIM = 30;
+const BROLL_CLIP_B_TRIM = 480;
+
+const Broll: React.FC = () => {
+  const frame = useCurrentFrame();
+  const fadeOutA = interpolate(frame, [BROLL_CUT - BROLL_CROSSFADE, BROLL_CUT], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill>
+      <Sequence durationInFrames={BROLL_CUT}>
+        <AbsoluteFill style={{ opacity: fadeOutA }}>
+          <OffthreadVideo
+            src={staticFile("video/technical-broll.mp4")}
+            trimBefore={BROLL_CLIP_A_TRIM}
+            muted
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </AbsoluteFill>
+      </Sequence>
+      <Sequence from={BROLL_CUT - BROLL_CROSSFADE}>
+        <FadeInVideo trimBefore={BROLL_CLIP_B_TRIM} fadeFrames={BROLL_CROSSFADE} />
+      </Sequence>
+      <AbsoluteFill
+        style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.6))" }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const FadeInVideo: React.FC<{ trimBefore: number; fadeFrames: number }> = ({ trimBefore, fadeFrames }) => {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(frame, [0, fadeFrames], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      <OffthreadVideo
+        src={staticFile("video/technical-broll.mp4")}
+        trimBefore={trimBefore}
+        muted
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+    </AbsoluteFill>
+  );
+};
 
 const useEnter = (triggerFrame: number, damping = 14) => {
   const frame = useCurrentFrame();
@@ -149,6 +215,9 @@ const Connector: React.FC<{ from: number; to: number; label: string }> = ({ from
           fontWeight: 600,
           textAlign: "center",
           maxWidth: 260,
+          background: "rgba(0,0,0,0.45)",
+          borderRadius: 10,
+          padding: "3px 10px",
         }}
       >
         {label}
@@ -162,7 +231,9 @@ export const TechnicalMotionGraphics: React.FC = () => {
   const badgeScale = useEnter(BADGE_IN, 12);
 
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 20%, #151515, #000000)" }}>
+    <AbsoluteFill style={{ background: "#000000" }}>
+      <Broll />
+
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 110 }}>
         <div
           style={{
@@ -174,6 +245,7 @@ export const TechnicalMotionGraphics: React.FC = () => {
             fontWeight: 900,
             textAlign: "center",
             maxWidth: "85%",
+            textShadow: "0 4px 18px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.8)",
           }}
         >
           ¿Cómo funciona el robot?

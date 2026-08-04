@@ -156,12 +156,14 @@ export const HAND_PATH_FIRST_ROBOT = [
   { t: 10.9, x: 40, y: 73 },
 ];
 
-// "es este robot." (second mention) — left hand stays open before both
-// hands come together, so the path stops just before they clasp.
+// "es este robot." (second mention) — the da Vinci sticker rides the
+// opposite (right) hand from the generic robot emoji, which stays on the
+// left hand. Right hand is raised/open before both hands come together,
+// so the path stops just before they clasp.
 export const HAND_PATH_SECOND_ROBOT = [
-  { t: 11.3, x: 39, y: 70 },
-  { t: 11.5, x: 39, y: 70 },
-  { t: 11.7, x: 40, y: 70 },
-  { t: 11.9, x: 40, y: 70 },
-  { t: 12.1, x: 40, y: 69 },
+  { t: 11.3, x: 78, y: 68 },
+  { t: 11.5, x: 86, y: 74 },
+  { t: 11.7, x: 86, y: 73 },
+  { t: 11.9, x: 85, y: 72 },
+  { t: 12.1, x: 82, y: 70 },
 ];
