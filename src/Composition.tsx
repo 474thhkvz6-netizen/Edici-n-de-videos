@@ -1,5 +1,12 @@
 import { AbsoluteFill, Audio, Composition, Sequence, staticFile } from "remotion";
-import { DURATION_IN_FRAMES, FPS, HAND_PATH_FIRST_ROBOT, SEGMENTS, WORDS } from "./data/transcript";
+import {
+  DURATION_IN_FRAMES,
+  FPS,
+  HAND_PATH_FIRST_ROBOT,
+  HAND_PATH_SECOND_ROBOT,
+  SEGMENTS,
+  WORDS,
+} from "./data/transcript";
 import { TalkingHeadSegment } from "./components/TalkingHeadSegment";
 import { TechnicalMotionGraphics } from "./components/TechnicalMotionGraphics";
 
@@ -38,7 +45,9 @@ export const MyComponent: React.FC = () => {
           ]}
           trackedStickers={[
             // "no es este robot" — sticker rides on the hand he raises
-            { path: HAND_PATH_FIRST_ROBOT, emoji: "🤖", size: 92 },
+            { path: HAND_PATH_FIRST_ROBOT, emoji: "🤖", size: 112 },
+            // "es este robot." — the real da Vinci Xi rides on the hand
+            { path: HAND_PATH_SECOND_ROBOT, imageSrc: "images/davinci-xi.png", size: 190 },
           ]}
         />
       </Sequence>
