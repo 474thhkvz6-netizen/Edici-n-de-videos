@@ -136,6 +136,7 @@
 107. [ ] ¿Cómo elegir a tu cirujano?
 108. [ ] Lo que nadie te dice antes de una cirugía
 109. [ ] Lo que más disfruto de ser cirujano
+110. [ ] Por qué prefiero que me recuerden por explicar bien, y no por el robot
 
 ---
 
