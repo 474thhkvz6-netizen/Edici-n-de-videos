@@ -1,25 +1,61 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { AbsoluteFill, Audio, Composition, Sequence, staticFile } from "remotion";
+import { DURATION_IN_FRAMES, FPS, SEGMENTS, WORDS } from "./data/transcript";
+import { TalkingHeadSegment } from "./components/TalkingHeadSegment";
+import { TechnicalMotionGraphics } from "./components/TechnicalMotionGraphics";
 
-type Props = {};
+const [hookSegment, technicalSegment, ctaSegment] = SEGMENTS;
 
-const calculateMetadata: CalculateMetadataFunction<Props> = () => {
-  return {};
-};
+const hookWords = WORDS.filter((w) => w.start < 21.56);
+const ctaWords = WORDS.filter((w) => w.start >= 34.88);
 
 export const MyComposition = () => {
   return (
     <Composition
       id="MyComp"
       component={MyComponent}
-      durationInFrames={60}
-      fps={30}
-      width={1280}
-      height={720}
-      calculateMetadata={calculateMetadata}
+      durationInFrames={DURATION_IN_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
     />
   );
 };
 
-export const MyComponent: React.FC<Props> = () => {
-  return null;
+export const MyComponent: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ background: "#000000" }}>
+      <Audio src={staticFile("audio/0803.m4a")} />
+
+      <Sequence from={hookSegment.from} durationInFrames={hookSegment.durationInFrames}>
+        <TalkingHeadSegment
+          trimBeforeFrame={hookSegment.from}
+          words={hookWords}
+          segmentStartSeconds={0}
+          lowerThird={{ title: "Cirugía robótica", subtitle: "¿Quién opera de verdad?", icon: "🤖" }}
+          icons={[
+            { atSeconds: 8.88, emoji: "❌", x: 74, y: 26 },
+            { atSeconds: 10.48, emoji: "🤖", x: 78, y: 24 },
+            { atSeconds: 20.94, emoji: "🚫", x: 72, y: 26 },
+          ]}
+        />
+      </Sequence>
+
+      <Sequence from={technicalSegment.from} durationInFrames={technicalSegment.durationInFrames}>
+        <TechnicalMotionGraphics />
+      </Sequence>
+
+      <Sequence from={ctaSegment.from} durationInFrames={ctaSegment.durationInFrames}>
+        <TalkingHeadSegment
+          trimBeforeFrame={ctaSegment.from}
+          words={ctaWords}
+          segmentStartSeconds={34.88}
+          lowerThird={{ title: "Cirugía robótica", subtitle: "Sigue viendo", icon: "▶️" }}
+          icons={[
+            { atSeconds: 35.3 - 34.88, emoji: "▶️", x: 76, y: 26 },
+            { atSeconds: 37.86 - 34.88, emoji: "🤖", x: 74, y: 28 },
+          ]}
+        />
+      </Sequence>
+    </AbsoluteFill>
+  );
 };
