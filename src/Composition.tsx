@@ -45,9 +45,9 @@ export const MyComponent: React.FC = () => {
           ]}
           trackedStickers={[
             // "no es este robot" — sticker rides on the hand he raises
-            { path: HAND_PATH_FIRST_ROBOT, emoji: "🤖", size: 112 },
+            { path: HAND_PATH_FIRST_ROBOT, emoji: "🤖", size: 190 },
             // "es este robot." — the real da Vinci Xi rides on the hand
-            { path: HAND_PATH_SECOND_ROBOT, imageSrc: "images/davinci-xi.png", size: 190 },
+            { path: HAND_PATH_SECOND_ROBOT, imageSrc: "images/davinci-xi.png", size: 380 },
           ]}
         />
       </Sequence>
