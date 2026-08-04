@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-08-04
 
 ## Product Overview
@@ -67,6 +67,7 @@ No aplica el formato B2B de personas — es un público de pacientes (B2C/pacien
 - El paciente es el protagonista narrativo, no el cirujano ni el gadget robótico — enfoque poco común (la mayoría del contenido de cirugía robótica se centra en presumir la tecnología)
 - Cobertura amplia de patología quirúrgica general (vesícula, hernia, reflujo, apendicitis, y más), con la cirugía robótica como una técnica entre varias, no el gancho central
 - Producción de calidad (motion graphics + video real editado), no solo el clip crudo de quirófano con música de fondo
+- Accesibilidad económica real: opera en Grupo Ángeles y otros hospitales según la economía del paciente, y trabaja frecuentemente con seguro de gastos médicos mayores — no es un canal que solo hable a quien puede pagar cirugía robótica de bolsillo
 
 **How we do it differently:** Contenido educativo con el mismo nivel de entretenimiento que el contenido viral, sin recurrir a trends, bailes o clickbait.
 
@@ -90,10 +91,10 @@ No aplica el formato B2B de personas — es un público de pacientes (B2C/pacien
 
 **Habit:** Preguntarle a "Dr. Google", a familiares, o aceptar lo que dijo el médico sin entenderlo del todo.
 
-**Anxiety:** Miedo del paciente a que el contenido en redes sea sensacionalista o incorrecto. También ansiedad legítima del propio Dr. Casillas sobre mostrar cirugía real de pacientes reales sin comprometer su privacidad — **pendiente de definir el proceso de consentimiento informado para grabar/publicar** (ver Open Items).
+**Anxiety:** Miedo del paciente a que el contenido en redes sea sensacionalista o incorrecto. Sobre la privacidad de pacientes reales: resuelto — todos los pacientes grabados firman consentimiento.
 
 ## Customer Language
-**Pendiente** — capturar frases textuales reales que los pacientes usan en consulta (cómo describen su dolor/miedo/dudas, y cómo describen lo que vieron en el video que los trajo). Se actualizará cuando el Dr. Casillas tenga ejemplos a la mano.
+**Pendiente** — capturar frases textuales reales que los pacientes usan en consulta (cómo describen su dolor/miedo/dudas en sus propias palabras, no en términos médicos — p. ej. "como que se me traba la comida" en vez de "disfagia"). Se actualizará cuando el Dr. Casillas tenga ejemplos a la mano.
 
 ## Brand Voice
 **Tono:** Cercano, honesto, calmado — profesional pero no distante. "Explica como un amigo cirujano", no como una conferencia médica.
@@ -103,13 +104,19 @@ No aplica el formato B2B de personas — es un público de pacientes (B2C/pacien
 **Personality:** Honesto, claro, cercano, riguroso, entretenido.
 
 ## Proof Points
-**Pendiente** — años de experiencia, número aproximado de cirugías realizadas, certificación específica en Da Vinci, hospital(es) donde opera. Esto sostiene la credibilidad "ante colegas" que es un pilar explícito del canal.
+- **Experiencia:** 6 años de experiencia
+- **Volumen:** más de 150 cirugías anuales por mínima invasión (laparoscopia + robótica)
+- **Tiempos quirúrgicos:** acorde a los estándares de Intuitive (fabricante del sistema Da Vinci), consistentemente menores a la media
+- **Dónde opera:** Grupo Ángeles y otros hospitales diversos, según la economía del paciente — trabaja mucho con seguro de gastos médicos mayores
+- **Consentimiento:** todo paciente grabado firma consentimiento informado
 
 **Value themes:**
 | Theme | Proof |
 |-------|-------|
 | Evidencia y honestidad | Todo el contenido debe ser sustentable ante colegas (pendiente definir proceso de revisión/citación por episodio) |
 | El paciente como protagonista | Guiones y edición centrados en la experiencia y dudas del paciente, no en el cirujano o la tecnología |
+| Experiencia y volumen | 6 años, +150 cirugías/año por mínima invasión, tiempos quirúrgicos menores a la media (estándar Intuitive) |
+| Accesibilidad económica | Opera en múltiples hospitales según la economía del paciente; trabaja frecuentemente con seguro de gastos médicos mayores |
 
 ## Goals
 **Business goal:** Construir autoridad y confianza que se traduzca en pacientes que llegan a consulta ya informados y decididos a operarse con él.
@@ -122,10 +129,10 @@ No aplica el formato B2B de personas — es un público de pacientes (B2C/pacien
 
 ## Open Items
 *Preguntas abiertas que faltan por resolver — no bloquean el trabajo, pero afectan guiones/edición futuros.*
-- [ ] Proof points: años de experiencia, # de cirugías, certificación Da Vinci específica, hospital(es)
-- [ ] Proceso de consentimiento informado para grabar y publicar contenido de cirugías reales (condiciona qué se puede mostrar y cómo)
-- [ ] Ejemplos textuales de frases reales de pacientes (Customer Language)
+- [ ] Ejemplos textuales de frases reales de pacientes (Customer Language) — se va llenando con el tiempo
+- [ ] ¿Falta un episodio 110 en el Bloque 5 del plan de temporada? El bloque dice "96-110" pero solo hay 14 títulos (96-109) — ver `content/season-1-plan.md`
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-08-04) — Agregados proof points (6 años, +150 cirugías/año, tiempos acorde a Intuitive, Grupo Ángeles y otros hospitales según economía del paciente, seguro de gastos médicos mayores) y accesibilidad económica como diferenciador; confirmado que todos los pacientes grabados firman consentimiento (cierra ese open item).
 - v1 (2026-08-04) — Contexto inicial: canal Dr. Ricardo Casillas, alcance ampliado a patología quirúrgica general (no solo robótica), audiencia 6-90 años, competencia investigada en TikTok/web (directa: Zubieta/Bernal/Estrella/Alarcón; referencia de formato: Dr. Karan Rajan).
